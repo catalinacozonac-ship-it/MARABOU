@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARABOU — Wine. Music. Soul.</title>
+
+  <!-- Încărcare fonturi editoriale (Inter și Cormorant Garamond / Lora pentru căldură și lizibilitate) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    // Configurare paletă cromatică și tipografie Marabou
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bohoLight: '#F2EADD',
+            boho: '#E3DAC9',
+            camel: '#C19A6B',
+            rubine: '#801826',
+            rubineDeep: '#9B111E',
+            tamarind: '#5C2C16',
+            roast: '#2A170F',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            warm: '0 14px 36px -12px rgba(42, 23, 15, 0.12)',
+            card: '0 8px 24px -8px rgba(42, 23, 15, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #F2EADD;
+      color: #2A170F;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F2EADD;
+      color: #2A170F;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Textură subtilă de hârtie caldă */
+    .paper-surface {
+      background-color: #F2EADD;
+      background-image: radial-gradient(rgba(92, 44, 22, 0.035) 1px, transparent 0);
+      background-size: 22px 22px;
+    }
+
+    .card-paper {
+      background-color: #FAF6EE;
+      border: 1px solid rgba(193, 154, 107, 0.45);
+    }
+
+    /* Tranziții line pentru tab-uri și filtre */
+    .smooth-transition {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="paper-surface antialiased selection:bg-rubine selection:text-bohoLight">
+
+  <!-- Navigație discretă, adaptată mobilului și desktopului -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-bohoLight/90 border-b border-camel/35">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <a href="#manifest" class="flex flex-col leading-none group">
+        <span class="font-editorial text-2xl sm:text-3xl tracking-[0.14em] font-semibold text-roast group-hover:text-rubine smooth-transition">
+          MARABOU
+        </span>
+        <span class="text-[11px] tracking-[0.18em] uppercase text-tamarind/80 mt-0.5">
+          Wine. Music. Soul.
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm text-roast/85">
+        <a href="#manifest" class="hover:text-rubine smooth-transition">Manifest</a>
+        <a href="#spatii-abonamente" class="hover:text-rubine smooth-transition">Spații &amp; Abonamente</a>
+        <a href="#cum-functioneaza" class="hover:text-rubine smooth-transition">Vizite &amp; Casei</a>
+        <a href="#contact" class="hover:text-rubine smooth-transition">Loc &amp; Contact</a>
+        <a href="#rezervare" class="px-4 py-2 rounded-full bg-rubine text-bohoLight hover:bg-rubineDeep smooth-transition font-medium">
+          Rezervă sau Cere Loc
+        </a>
+      </nav>
+
+      <a
+        href="#rezervare"
+        class="md:hidden px-3.5 py-2 rounded-full bg-rubine text-bohoLight text-xs font-medium tracking-wide active:scale-95 smooth-transition"
+      >
+        Rezervă
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO / MANIFEST MARABOU -->
+    <section id="manifest" class="pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="card-paper rounded-3xl p-6 sm:p-10 lg:p-14 shadow-warm relative overflow-hidden">
+          <!-- Accent decorativ discret în nuanță Rubine -->
+          <div class="w-12 h-1 bg-rubine rounded-full mb-6"></div>
+
+          <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-tamarind font-medium mb-3">
+            Warm Minimalism • O masă liniștită, fără etichete
+          </p>
+
+          <h1 class="font-editorial text-4xl sm:text-6xl lg:text-[4.1rem] leading-[1.04] font-semibold text-roast mb-6">
+            Sărbătoarea din nimic, trăită în tihnă.
+          </h1>
+
+          <p class="text-base sm:text-lg leading-relaxed text-roast/85 max-w-2xl mb-6">
+            La <strong class="font-semibold text-roast">Marabou</strong> nu vindem statut, zgomot sau etichete de tip
+            „VIP”, „Standard” ori „Mediu”. Credem într-o masă liniștită, fără etichete, unde vinul cinstit, muzica
+            pusă la egal în fiecare cameră și conversațiile așezate transformă o seară obișnuită într-o amintire caldă.
+          </p>
+
+          <blockquote class="border-l-2 border-rubine pl-4 sm:pl-6 py-1 my-7 bg-boho/45 rounded-r-2xl">
+            <p class="font-editorial italic text-xl sm:text-2xl text-tamarind">
+              „Nu alergăm după opulență. Ne adunăm pentru ceea ce rămâne: un pahar turnat fără grabă, o farfurie cu
+              poveste și sentimentul că ești exact unde trebuie.”
+            </p>
+          </blockquote>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+            <a
+              href="#spatii-abonamente"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-roast text-bohoLight hover:bg-tamarind smooth-transition text-sm sm:text-base font-medium text-center"
+            >
+              Descoperă cele 3 spații
+            </a>
+            <a
+              href="#rezervare"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-2xl bg-boho text-roast border border-camel/60 hover:border-rubine smooth-transition text-sm sm:text-base font-medium text-center"
+            >
+              Vizită unică sau abonament
+            </a>
+          </div>
+
+          <!-- Paleta cromatică asumată ca reper vizual discret -->
+          <div class="mt-9 pt-6 border-t border-camel/30 flex flex-wrap items-center justify-between gap-4 text-xs text-tamarind/85">
+            <span>Wine. Music. Soul.</span>
+            <div class="flex items-center gap-2" aria-label="Paleta cromatică Marabou">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-boho border border-camel"></span> Boho
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-camel"></span> Camel Coat
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-rubine"></span> Rubine
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-tamarind"></span> Tamarind
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3.5 h-3.5 rounded-full bg-roast"></span> Italian Roast
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CELE 3 SPAȚII ȘI ABONAMENTE (MODEL HIBRID) -->
+    <section id="spatii-abonamente" class="py-10 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-rubine font-medium mb-2">
+              Model Hibrid • Vizite unice &amp; Abonamente lunare
+            </p>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-semibold text-roast leading-tight">
+              Trei încăperi, trei ritmuri ale casei
+            </h2>
+            <p class="text-sm sm:text-base text-roast/80 mt-2 max-w-2xl">
+              Poți veni o singură dată, rezervând spațiul dorit, sau poți alege un abonament lunar pentru a avea
+              refugiul tău pregătit fără graba notei de plată la fiecare seară.
+            </p>
+          </div>
+
+          <!-- Filtru interactiv pe spații / abonamente -->
+          <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-boho border border-camel/45 self-start">
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-roast text-bohoLight smooth-transition"
+            >
+              Toate (3)
+            </button>
+            <button
+              type="button"
+              data-filter="confort"
+              class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-roast hover:bg-bohoLight/80 smooth-transition"
+            >
+              Confort
+            </button>
+            <button
+              type="button"
+              data-filter="echilibru"
+              class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-roast hover:bg-bohoLight/80 smooth-transition"
+            >
+              Echilibru
+            </button>
+            <button
+              type="button"
+              data-filter="ai-casei"
+              class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-roast hover:bg-bohoLight/80 smooth-transition"
+            >
+              Ai Casei
+            </button>
+          </div>
+        </div>
+
+        <!-- Grila celor 3 carduri -->
+        <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- CARD 1: CONFORT -->
+          <article
+            data-plan-card="confort"
+            class="plan-card card-paper rounded-3xl p-6 sm:p-7 shadow-card flex flex-col justify-between smooth-transition hover:-translate-y-1"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-boho text-tamarind border border-camel/50">
+                  Livingul casei
+                </span>
+                <span class="text-xs text-tamarind/75">Abonament lunar</span>
+              </div>
+
+              <h3 class="font-editorial text-3xl font-semibold text-roast">Confort</h3>
+              <p class="font-editorial italic text-lg text-tamarind mb-4">Deconectare și tihnă absolută</p>
+
+              <div class="py-3 px-4 rounded-2xl bg-boho/60 border border-camel/35 mb-5">
+                <span class="font-editorial text-3xl font-bold text-roast">1000 MDL</span>
+                <span class="text-xs sm:text-sm text-tamarind"> / lună</span>
+              </div>
+
+              <ul class="space-y-3 text-sm text-roast/85 mb-6">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-camel mt-1.5 shrink-0"></span>
+                  <span><strong>Spațiu:</strong> Livingul casei — canapele adânci, fotolii joase și lumină blândă.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-camel mt-1.5 shrink-0"></span>
+                  <span><strong>Gust &amp; ritm:</strong> Meniu scurt (vin la pahar, compot de casă, gustări calde) și timp nelimitat, fără decizii grele.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-camel mt-1.5 shrink-0"></span>
+                  <span><strong>Stare:</strong> Deconectare și tihnă absolută, departe de agitația orașului.</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onclick="selectOptionInForm('abonament', 'Confort (1000 MDL / lună)')"
+              class="w-full py-3 px-4 rounded-2xl bg-boho text-roast border border-camel hover:bg-roast hover:text-bohoLight smooth-transition text-sm font-medium"
+            >
+              Alege Confort
+            </button>
+          </article>
+
+          <!-- CARD 2: ECHILIBRU -->
+          <article
+            data-plan-card="echilibru"
+            class="plan-card card-paper rounded-3xl p-6 sm:p-7 shadow-card flex flex-col justify-between smooth-transition hover:-translate-y-1 border-camel"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-camel/25 text-tamarind border border-camel/60">
+                  Sufrageria
+                </span>
+                <span class="text-xs text-tamarind/75">Abonament lunar</span>
+              </div>
+
+              <h3 class="font-editorial text-3xl font-semibold text-roast">Echilibru</h3>
+              <p class="font-editorial italic text-lg text-tamarind mb-4">Cină așezată, prezență și prietenie</p>
+
+              <div class="py-3 px-4 rounded-2xl bg-boho/60 border border-camel/40 mb-5">
+                <span class="font-editorial text-3xl font-bold text-roast">2500 MDL</span>
+                <span class="text-xs sm:text-sm text-tamarind"> / lună</span>
+              </div>
+
+              <ul class="space-y-3 text-sm text-roast/85 mb-6">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-tamarind mt-1.5 shrink-0"></span>
+                  <span><strong>Spațiu:</strong> Sufrageria — mese așezate și scaune generos tapițate pentru seri prelungite.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-tamarind mt-1.5 shrink-0"></span>
+                  <span><strong>Gust &amp; ritm:</strong> Cină completă cu rețetele casei și vin, fără nota de plată grăbită la finalul serii.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-tamarind mt-1.5 shrink-0"></span>
+                  <span><strong>Stare:</strong> Conversații profunde și prietenie, trăite în tihnă.</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onclick="selectOptionInForm('abonament', 'Echilibru (2500 MDL / lună)')"
+              class="w-full py-3 px-4 rounded-2xl bg-tamarind text-bohoLight hover:bg-roast smooth-transition text-sm font-medium"
+            >
+              Alege Echilibru
+            </button>
+          </article>
+
+          <!-- CARD 3: AI CASEI (CU ACCENT RUBINE ȘI ACCESIBILITATE PENTRU MAI MULTE PERSOANE) -->
+          <article
+            data-plan-card="ai-casei"
+            class="plan-card rounded-3xl p-6 sm:p-7 shadow-warm flex flex-col justify-between smooth-transition hover:-translate-y-1 bg-roast text-bohoLight border border-rubineDeep"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-rubine text-bohoLight border border-camel/35">
+                  Atelierul de bucătărie
+                </span>
+                <span class="text-xs text-camel">2 pers. (duo) sau mai mulți</span>
+              </div>
+
+              <h3 class="font-editorial text-3xl font-semibold text-bohoLight">Ai Casei</h3>
+              <p class="font-editorial italic text-lg text-camel mb-4">Inima casei • Gătim împreună</p>
+
+              <div class="py-3 px-4 rounded-2xl bg-tamarind/65 border border-camel/35 mb-4">
+                <div class="flex items-baseline justify-between gap-2">
+                  <div>
+                    <span id="ai-casei-price" class="font-editorial text-3xl font-bold text-bohoLight">5000 MDL</span>
+                    <span class="text-xs sm:text-sm text-boho/80"> / lună</span>
+                  </div>
+                  <span id="ai-casei-mode-badge" class="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rubine text-bohoLight">
+                    2 persoane (duo)
+                  </span>
+                </div>
+              </div>
+
+              <!-- Selector interactiv pentru numărul de persoane la Ai Casei (2 persoane / duo sau mai mulți apropiați) -->
+              <div class="mb-5 p-2.5 rounded-2xl bg-bohoLight/10 border border-camel/25">
+                <div class="grid grid-cols-2 gap-1.5 text-xs">
+                  <button
+                    type="button"
+                    id="btn-duo"
+                    onclick="setAiCaseiMode('duo')"
+                    class="py-2 px-2.5 rounded-xl font-medium bg-rubine text-bohoLight smooth-transition text-center"
+                  >
+                    2 persoane (duo)
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-group"
+                    onclick="setAiCaseiMode('group')"
+                    class="py-2 px-2.5 rounded-xl font-medium text-bohoLight/85 hover:bg-bohoLight/10 smooth-transition text-center"
+                  >
+                    Mai multe persoane
+                  </button>
+                </div>
+                <p id="ai-casei-mode-note" class="text-xs text-boho/85 mt-2 px-1 leading-relaxed">
+                  Accesibil pentru 2 persoane (duo) la masa comunală masivă din lemn brut, alături de rețetele casei și serile cu muzică live.
+                </p>
+              </div>
+
+              <ul class="space-y-3 text-sm text-boho/90 mb-6">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-camel mt-1.5 shrink-0"></span>
+                  <span><strong>Spațiu:</strong> Atelierul de bucătărie (inima casei) — masa comunală masivă din lemn brut, focul și ingredientele la vedere.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-camel mt-1.5 shrink-0"></span>
+                  <span><strong>Experiență:</strong> Gătim împreună rețetele casei, degustăm direct de la sursă și participăm la seri cu muzică live.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-camel mt-1.5 shrink-0"></span>
+                  <span><strong>Stare:</strong> Familie și apartenență, cu accesibilitate gândită pentru 2 persoane (duo) sau mai mulți apropiați.</span>
+                </li>
+              </ul>
+            </div>
+
+            <button
+              type="button"
+              onclick="selectAiCaseiForForm()"
+              class="w-full py-3 px-4 rounded-2xl bg-rubine text-bohoLight hover:bg-rubineDeep border border-camel/35 smooth-transition text-sm font-medium"
+            >
+              Cere abonamentul Ai Casei
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CUM FUNCȚIONEAZĂ MODELUL HIBRID (VIZITE UNICE ȘI ABONAMENTE) -->
+    <section id="cum-functioneaza" class="py-10 sm:py-14 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="card-paper rounded-3xl p-6 sm:p-8 shadow-card">
+          <span class="text-xs uppercase tracking-[0.2em] text-tamarind font-medium">Fără abonament obligatoriu</span>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-roast mt-1 mb-3">
+            Vizită unică într-o singură sală
+          </h3>
+          <p class="text-sm sm:text-base text-roast/85 leading-relaxed">
+            Poți veni și fără abonament, rezervând direct o singură sală pentru o vizită — Livingul (Confort),
+            Sufrageria (Echilibru) sau Atelierul de bucătărie (Ai Casei) — ca să trăiești atmosfera casei în ritmul tău.
+          </p>
+        </div>
+
+        <div class="card-paper rounded-3xl p-6 sm:p-8 shadow-card border-rubine/30">
+          <span class="text-xs uppercase tracking-[0.2em] text-rubine font-medium">Ritmul casei</span>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-semibold text-roast mt-1 mb-3">
+            Abonamente lunare &amp; „Ai Casei” în mai mulți
+          </h3>
+          <p class="text-sm sm:text-base text-roast/85 leading-relaxed">
+            Abonamentul îți oferă continuitate și decuplare de tranzacție la finalul serii. La <strong>Ai Casei (5000 MDL / lună)</strong>,
+            experiența din atelier este accesibilă pentru <strong>2 persoane (duo)</strong> sau pentru <strong>mai mulți apropiați</strong>,
+            ca să gătiți, să degustați și să ascultați muzică live împreună.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. UNDE NE GĂSEȘTI, CONTACTE & SOCIAL MEDIA -->
+    <section id="contact" class="py-10 sm:py-14 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto card-paper rounded-3xl p-6 sm:p-10 shadow-warm">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-camel/35 mb-8">
+          <div>
+            <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-rubine font-medium mb-2">
+              Intimitate &amp; Deschidere
+            </p>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-roast">
+              Unde găsești localul &amp; cum luăm legătura
+            </h2>
+          </div>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-boho text-tamarind border border-camel/50 self-start md:self-auto">
+            <span class="w-2 h-2 rounded-full bg-rubine"></span>
+            Adresă transmisă în privat
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Locul / Adresa confidențială -->
+          <div class="rounded-2xl bg-boho/55 border border-camel/45 p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-[0.18em] text-tamarind font-medium mb-2">
+                Localizarea casei
+              </p>
+              <h3 class="font-editorial text-2xl font-semibold text-roast mb-3">
+                Fără adresă stradală afișată la liber
+              </h3>
+              <p class="text-sm text-roast/85 leading-relaxed mb-3">
+                Încă nu avem o adresă fizică fixă făcută publică deschis, iar liniștea celor trei săli rămâne protejată.
+              </p>
+              <p class="text-sm font-medium text-rubine leading-relaxed">
+                Adresa exactă se transmite discret la confirmarea rezervării / cererii.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-camel/30">
+              <a
+                href="#rezervare"
+                class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-roast text-bohoLight hover:bg-tamarind smooth-transition text-xs sm:text-sm font-medium"
+              >
+                Cere confirmarea &amp; adresa
+              </a>
+            </div>
+          </div>
+
+          <!-- Contacte directe: Telefon, WhatsApp, Telegram, Email -->
+          <div class="rounded-2xl bg-boho/55 border border-camel/45 p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-[0.18em] text-tamarind font-medium mb-2">
+                Contact direct
+              </p>
+              <h3 class="font-editorial text-2xl font-semibold text-roast mb-4">
+                Vorbește direct cu noi
+              </h3>
+
+              <ul class="space-y-3 text-sm text-roast/90">
+                <li class="flex flex-col">
+                  <span class="text-xs text-tamarind/80">Telefon &amp; Apeluri</span>
+                  <a href="tel:+37360000000" class="font-medium text-roast hover:text-rubine smooth-transition">
+                    +373 60 000 000
+                  </a>
+                </li>
+                <li class="flex flex-col">
+                  <span class="text-xs text-tamarind/80">Mesagerie rapidă</span>
+                  <div class="flex flex-wrap gap-2 mt-1">
+                    <a
+                      href="https://wa.me/37360000000"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-3 py-1.5 rounded-xl bg-bohoLight border border-camel/60 text-xs font-medium text-roast hover:border-rubine hover:text-rubine smooth-transition"
+                    >
+                      WhatsApp
+                    </a>
+                    <a
+                      href="https://t.me/marabou_md"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-3 py-1.5 rounded-xl bg-bohoLight border border-camel/60 text-xs font-medium text-roast hover:border-rubine hover:text-rubine smooth-transition"
+                    >
+                      Telegram
+                    </a>
+                  </div>
+                </li>
+                <li class="flex flex-col">
+                  <span class="text-xs text-tamarind/80">Email</span>
+                  <a href="mailto:salut@marabou.md" class="font-medium text-roast hover:text-rubine smooth-transition break-all">
+                    salut@marabou.md
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <p class="text-xs text-tamarind/75 mt-5 pt-3 border-t border-camel/30">
+              Răspundem așezat, pe măsură ce pregătim mesele și atelierele.
+            </p>
+          </div>
+
+          <!-- Rețele de socializare: Instagram, TikTok, Facebook -->
+          <div class="rounded-2xl bg-roast text-bohoLight border border-tamarind p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-[0.18em] text-camel font-medium mb-2">
+                Rețele sociale
+              </p>
+              <h3 class="font-editorial text-2xl font-semibold text-bohoLight mb-2">
+                Povești, vin și seri de muzică
+              </h3>
+              <p class="text-xs sm:text-sm text-boho/80 leading-relaxed mb-4">
+                Urmărește fragmente din Living, Sufragerie și Atelierul de bucătărie — fără zgomot comercial.
+              </p>
+
+              <div class="space-y-2.5 text-sm">
+                <a
+                  href="https://instagram.com/marabou.wine.music.soul"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-tamarind/55 border border-camel/30 hover:border-camel hover:bg-rubine/80 smooth-transition"
+                >
+                  <span class="font-medium">Instagram</span>
+                  <span class="text-xs text-camel">@marabou.wine.music.soul</span>
+                </a>
+                <a
+                  href="https://tiktok.com/@marabou.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-tamarind/55 border border-camel/30 hover:border-camel hover:bg-rubine/80 smooth-transition"
+                >
+                  <span class="font-medium">TikTok</span>
+                  <span class="text-xs text-camel">@marabou.md</span>
+                </a>
+                <a
+                  href="https://facebook.com/marabou.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-tamarind/55 border border-camel/30 hover:border-camel hover:bg-rubine/80 smooth-transition"
+                >
+                  <span class="font-medium">Facebook</span>
+                  <span class="text-xs text-camel">Marabou — Wine. Music. Soul.</span>
+                </a>
+              </div>
+            </div>
+            <p class="text-[11px] text-boho/70 mt-4">
+              Wine. Music. Soul. • Sărbătoarea din nimic
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECȚIUNE INTERACTIVĂ DE REZERVARE / SOLICITARE ABONAMENT -->
+    <section id="rezervare" class="py-12 sm:py-18 px-4 sm:px-6 pb-20">
+      <div class="max-w-3xl mx-auto card-paper rounded-3xl p-6 sm:p-10 shadow-warm">
+        <div class="mb-6">
+          <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-rubine font-medium mb-2">
+            Discuție deschisă • Fără formulare rigide
+          </p>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-semibold text-roast">
+            Rezervă o vizită sau cere un abonament
+          </h2>
+          <p class="text-sm sm:text-base text-roast/80 mt-1.5">
+            Poți rezerva o singură sală pentru o vizită unică (fără abonament) sau poți solicita abonamentul potrivit.
+          </p>
+        </div>
+
+        <!-- Comutator principal: Vizită unică vs Abonament -->
+        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-boho border border-camel/50 mb-6">
+          <button
+            type="button"
+            id="tab-vizita"
+            onclick="switchRequestType('vizita')"
+            class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium bg-roast text-bohoLight smooth-transition"
+          >
+            Vizită unică (o sală)
+          </button>
+          <button
+            type="button"
+            id="tab-abonament"
+            onclick="switchRequestType('abonament')"
+            class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-roast hover:bg-bohoLight/75 smooth-transition"
+          >
+            Solicitare abonament
+          </button>
+        </div>
+
+        <form id="marabou-form" onsubmit="handleMarabouSubmit(event)" class="space-y-5" novalidate>
+          <!-- Câmp dinamic: Sala (pentru vizită unică) SAU Abonamentul (pentru solicitare abonament) -->
+          <div id="field-vizita-group">
+            <label for="sala-select" class="block text-sm font-medium text-roast mb-2">
+              Ce sală dorești să rezervi pentru această vizită unică?
+            </label>
+            <select
+              id="sala-select"
+              name="sala"
+              class="w-full rounded-2xl bg-bohoLight border border-camel/70 px-4 py-3 text-sm sm:text-base text-roast focus:outline-none focus:border-rubine"
+            >
+              <option value="Livingul casei — Confort">Livingul casei — Confort (canapele, tihnă, meniu scurt)</option>
+              <option value="Sufrageria — Echilibru">Sufrageria — Echilibru (cină așezată, conversații lungi)</option>
+              <option value="Atelierul de bucătărie — Ai Casei">Atelierul de bucătărie — Ai Casei (masă comunală &amp; gătit)</option>
+            </select>
+          </div>
+
+          <div id="field-abonament-group" class="hidden space-y-4">
+            <div>
+              <label for="abonament-select" class="block text-sm font-medium text-roast mb-2">
+                Ce abonament lunar dorești?
+              </label>
+              <select
+                id="abonament-select"
+                name="abonament"
+                onchange="handleAbonamentChange()"
+                class="w-full rounded-2xl bg-bohoLight border border-camel/70 px-4 py-3 text-sm sm:text-base text-roast focus:outline-none focus:border-rubine"
+              >
+                <option value="Confort — 1000 MDL / lună">Confort — 1000 MDL / lună (Livingul casei)</option>
+                <option value="Echilibru — 2500 MDL / lună">Echilibru — 2500 MDL / lună (Sufrageria)</option>
+                <option value="Ai Casei — 5000 MDL / lună">Ai Casei — 5000 MDL / lună (Atelierul de bucătărie)</option>
+              </select>
+            </div>
+
+            <!-- Selector dedicat numărului de persoane pentru Ai Casei -->
+            <div id="ai-casei-people-selector" class="hidden p-4 rounded-2xl bg-boho/70 border border-camel/60">
+              <label for="ai-casei-persons" class="block text-sm font-medium text-roast mb-2">
+                Configurația persoanelor pentru „Ai Casei” (5000 MDL / lună)
+              </label>
+              <select
+                id="ai-casei-persons"
+                name="aiCaseiPersons"
+                onchange="syncGuestCountWithAiCasei()"
+                class="w-full rounded-2xl bg-bohoLight border border-camel/70 px-4 py-2.5 text-sm sm:text-base text-roast focus:outline-none focus:border-rubine"
+              >
+                <option value="2 persoane (duo)">2 persoane (duo) — la masa comunală</option>
+                <option value="3 persoane (grup mic / apropiați)">3 persoane (grup mic / apropiați)</option>
+                <option value="4 persoane (mai mulți apropiați la masă)">4 persoane (mai mulți apropiați la masă)</option>
+                <option value="Mai multe persoane (grup extins de apropiați)">Mai multe persoane (grup extins de apropiați)</option>
+              </select>
+              <p class="text-xs text-tamarind/85 mt-2">
+                Abonamentul „Ai Casei” este gândit pentru a fi împărtășit: poți alege formula pentru 2 persoane (duo) sau accesibilitatea pentru mai mulți apropiați în atelier.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="guest-name" class="block text-sm font-medium text-roast mb-1.5">
+                Cum te numim?
+              </label>
+              <input
+                type="text"
+                id="guest-name"
+                name="name"
+                placeholder="Numele tău"
+                class="w-full rounded-2xl bg-bohoLight border border-camel/70 px-4 py-3 text-sm sm:text-base text-roast placeholder:text-tamarind/45 focus:outline-none focus:border-rubine"
+              />
+            </div>
+
+            <div>
+              <label for="guest-contact" class="block text-sm font-medium text-roast mb-1.5">
+                Telefon sau email
+              </label>
+              <input
+                type="text"
+                id="guest-contact"
+                name="contact"
+                placeholder="+373 ... sau email"
+                class="w-full rounded-2xl bg-bohoLight border border-camel/70 px-4 py-3 text-sm sm:text-base text-roast placeholder:text-tamarind/45 focus:outline-none focus:border-rubine"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="guest-count" class="block text-sm font-medium text-roast mb-1.5">
+                Numărul de persoane
+              </label>
+              <select
+                id="guest-count"
+                name="guests"
+                class="w-full rounded-2xl bg-bohoLight border border-camel/70 px-4 py-3 text-sm sm:text-base text-roast focus:outline-none focus:border-rubine"
+              >
+                <option value="1 persoană">1 persoană</option>
+                <option value="2 persoane (duo)" selected>2 persoane (duo)</option>
+                <option value="3 persoane">3 persoane</option>
+                <option value="4 persoane">4 persoane</option>
+                <option value="Mai multe persoane">Mai multe persoane</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="preferred-time" class="block text-sm font-medium text-roast mb-1.5">
+                Ziua sau seara preferată
+              </label>
+              <input
+                type="text"
+                id="preferred-time"
+                name="time"
+                placeholder="Ex.: vineri seara, în tihnă"
+                class="w-full rounded-2xl bg-bohoLight border border-camel/70 px-4 py-3 text-sm sm:text-base text-roast placeholder:text-tamarind/45 focus:outline-none focus:border-rubine"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="guest-note" class="block text-sm font-medium text-roast mb-1.5">
+              Un gând sau o preferință (opțional)
+            </label>
+            <textarea
+              id="guest-note"
+              name="note"
+              rows="3"
+              placeholder="Preferințe la vin, cum îți dorești să fie seara sau cine vine alături de tine..."
+              class="w-full rounded-2xl bg-bohoLight border border-camel/70 px-4 py-3 text-sm sm:text-base text-roast placeholder:text-tamarind/45 focus:outline-none focus:border-rubine"
+            ></textarea>
+          </div>
+
+          <!-- Mesaj de stare (fără alert/confirm) -->
+          <div id="form-feedback" class="hidden rounded-2xl p-4 text-sm leading-relaxed border"></div>
+
+          <p class="text-xs text-tamarind/85 leading-relaxed">
+            Notă: Adresa exactă se transmite discret la confirmarea rezervării / cererii, prin contactul ales de tine.
+          </p>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-6 rounded-2xl bg-rubine text-bohoLight hover:bg-rubineDeep smooth-transition text-sm sm:text-base font-medium shadow-card"
+          >
+            Trimite cererea către Marabou
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Subsol editorial -->
+  <footer class="bg-roast text-bohoLight py-10 px-4 sm:px-6 border-t border-tamarind">
+    <div class="max-w-5xl mx-auto flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <div class="font-editorial text-2xl tracking-[0.14em] font-semibold">MARABOU</div>
+          <p class="text-xs sm:text-sm text-boho/80 mt-1">
+            Wine. Music. Soul. • Adresa exactă se transmite discret la confirmarea rezervării / cererii.
+          </p>
+        </div>
+        <div class="text-xs text-camel/90">
+          Confort (1000 MDL) • Echilibru (2500 MDL) • Ai Casei (5000 MDL)
+        </div>
+      </div>
+
+      <div class="pt-5 border-t border-tamarind/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-boho/80">
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="tel:+37360000000" class="hover:text-camel smooth-transition">+373 60 000 000</a>
+          <a href="mailto:salut@marabou.md" class="hover:text-camel smooth-transition">salut@marabou.md</a>
+          <a href="https://wa.me/37360000000" target="_blank" rel="noopener noreferrer" class="hover:text-camel smooth-transition">WhatsApp</a>
+          <a href="https://t.me/marabou_md" target="_blank" rel="noopener noreferrer" class="hover:text-camel smooth-transition">Telegram</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://instagram.com/marabou.wine.music.soul" target="_blank" rel="noopener noreferrer" class="hover:text-camel smooth-transition">Instagram</a>
+          <a href="https://tiktok.com/@marabou.md" target="_blank" rel="noopener noreferrer" class="hover:text-camel smooth-transition">TikTok</a>
+          <a href="https://facebook.com/marabou.md" target="_blank" rel="noopener noreferrer" class="hover:text-camel smooth-transition">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Stare curentă a cererii și a modului pentru abonamentul Ai Casei
+    let currentRequestType = 'vizita';
+    let aiCaseiMode = 'duo'; // 'duo' (2 persoane) sau 'group' (mai multe persoane)
+
+    /**
+     * Comută între „Vizită unică” și „Solicitare abonament” în formular.
+     */
+    function switchRequestType(type) {
+      try {
+        currentRequestType = type;
+        const tabVizita = document.getElementById('tab-vizita');
+        const tabAbonament = document.getElementById('tab-abonament');
+        const vizitaGroup = document.getElementById('field-vizita-group');
+        const abonamentGroup = document.getElementById('field-abonament-group');
+
+        if (!tabVizita || !tabAbonament || !vizitaGroup || !abonamentGroup) return;
+
+        if (type === 'vizita') {
+          tabVizita.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium bg-roast text-bohoLight smooth-transition';
+          tabAbonament.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-roast hover:bg-bohoLight/75 smooth-transition';
+          vizitaGroup.classList.remove('hidden');
+          abonamentGroup.classList.add('hidden');
+        } else {
+          tabAbonament.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium bg-roast text-bohoLight smooth-transition';
+          tabVizita.className = 'py-2.5 px-4 rounded-xl text-xs sm:text-sm font-medium text-roast hover:bg-bohoLight/75 smooth-transition';
+          abonamentGroup.classList.remove('hidden');
+          vizitaGroup.classList.add('hidden');
+          handleAbonamentChange();
+        }
+      } catch (err) {
+        console.error('Eroare la schimbarea tipului de cerere:', err);
+      }
+    }
+
+    /**
+     * Afișează sau ascunde selectorul de persoane pentru „Ai Casei” în formular.
+     */
+    function handleAbonamentChange() {
+      try {
+        const abonamentSelect = document.getElementById('abonament-select');
+        const peopleSelector = document.getElementById('ai-casei-people-selector');
+        if (!abonamentSelect || !peopleSelector) return;
+
+        if (abonamentSelect.value.startsWith('Ai Casei')) {
+          peopleSelector.classList.remove('hidden');
+          syncGuestCountWithAiCasei();
+        } else {
+          peopleSelector.classList.add('hidden');
+        }
+      } catch (err) {
+        console.error('Eroare la actualizarea opțiunii de abonament:', err);
+      }
+    }
+
+    /**
+     * Sincronizează câmpul numărului de persoane cu selectorul dedicat „Ai Casei”.
+     */
+    function syncGuestCountWithAiCasei() {
+      try {
+        const personsSelect = document.getElementById('ai-casei-persons');
+        const guestCountSelect = document.getElementById('guest-count');
+        if (!personsSelect || !guestCountSelect) return;
+
+        const val = personsSelect.value;
+        if (val.startsWith('2 persoane')) {
+          guestCountSelect.value = '2 persoane (duo)';
+        } else if (val.startsWith('3 persoane')) {
+          guestCountSelect.value = '3 persoane';
+        } else if (val.startsWith('4 persoane')) {
+          guestCountSelect.value = '4 persoane';
+        } else {
+          guestCountSelect.value = 'Mai multe persoane';
+        }
+      } catch (err) {
+        console.error('Eroare la sincronizarea numărului de persoane:', err);
+      }
+    }
+
+    /**
+     * Setează modul pentru abonamentul „Ai Casei” (2 persoane / duo sau mai multe persoane).
+     */
+    function setAiCaseiMode(mode) {
+      try {
+        aiCaseiMode = mode;
+        const btnDuo = document.getElementById('btn-duo');
+        const btnGroup = document.getElementById('btn-group');
+        const badge = document.getElementById('ai-casei-mode-badge');
+        const note = document.getElementById('ai-casei-mode-note');
+        const personsSelect = document.getElementById('ai-casei-persons');
+
+        if (!btnDuo || !btnGroup || !badge || !note) return;
+
+        if (mode === 'duo') {
+          btnDuo.className = 'py-2 px-2.5 rounded-xl font-medium bg-rubine text-bohoLight smooth-transition text-center';
+          btnGroup.className = 'py-2 px-2.5 rounded-xl font-medium text-bohoLight/85 hover:bg-bohoLight/10 smooth-transition text-center';
+          badge.textContent = '2 persoane (duo)';
+          note.textContent = 'Accesibil pentru 2 persoane (duo) la masa comunală masivă din lemn brut, alături de rețetele casei și serile cu muzică live.';
+          if (personsSelect) personsSelect.value = '2 persoane (duo)';
+        } else {
+          btnGroup.className = 'py-2 px-2.5 rounded-xl font-medium bg-rubine text-bohoLight smooth-transition text-center';
+          btnDuo.className = 'py-2 px-2.5 rounded-xl font-medium text-bohoLight/85 hover:bg-bohoLight/10 smooth-transition text-center';
+          badge.textContent = 'Mai multe persoane';
+          note.textContent = 'Accesibil și pentru mai multe persoane apropiate la masa comunală, ca să gătiți, să degustați și să ascultați muzică live împreună.';
+          if (personsSelect) personsSelect.value = 'Mai multe persoane (grup extins de apropiați)';
+        }
+      } catch (err) {
+        console.error('Eroare la setarea modului Ai Casei:', err);
+      }
+    }
+
+    /**
+     * Selectează o opțiune în formular și derulează lin către secțiunea de rezervare.
+     */
+    function selectOptionInForm(type, value) {
+      try {
+        switchRequestType(type);
+        const abonamentSelect = document.getElementById('abonament-select');
+        if (abonamentSelect && type === 'abonament') {
+          for (let i = 0; i < abonamentSelect.options.length; i++) {
+            if (abonamentSelect.options[i].value.startsWith(value.split(' ')[0])) {
+              abonamentSelect.selectedIndex = i;
+              break;
+            }
+          }
+          handleAbonamentChange();
+        }
+        const section = document.getElementById('rezervare');
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } catch (err) {
+        console.error('Eroare la selectarea opțiunii:', err);
+      }
+    }
+
+    /**
+     * Pregătește formularul pentru abonamentul „Ai Casei” (5000 MDL / lună) în funcție de modul ales.
+     */
+    function selectAiCaseiForForm() {
+      try {
+        switchRequestType('abonament');
+        const abonamentSelect = document.getElementById('abonament-select');
+        const personsSelect = document.getElementById('ai-casei-persons');
+
+        if (abonamentSelect) {
+          abonamentSelect.value = 'Ai Casei — 5000 MDL / lună';
+        }
+        handleAbonamentChange();
+
+        if (personsSelect) {
+          personsSelect.value =
+            aiCaseiMode === 'duo'
+              ? '2 persoane (duo)'
+              : 'Mai multe persoane (grup extins de apropiați)';
+          syncGuestCountWithAiCasei();
+        }
+
+        const section = document.getElementById('rezervare');
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } catch (err) {
+        console.error('Eroare la selectarea Ai Casei:', err);
+      }
+    }
+
+    /**
+     * Gestionează filtrarea cardurilor de spații / abonamente.
+     */
+    function initPlanFilters() {
+      try {
+        const buttons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.plan-card');
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-filter');
+
+            buttons.forEach((b) => {
+              b.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-roast hover:bg-bohoLight/80 smooth-transition';
+            });
+            btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-roast text-bohoLight smooth-transition';
+
+            cards.forEach((card) => {
+              const planKey = card.getAttribute('data-plan-card');
+              if (filter === 'all' || planKey === filter) {
+                card.classList.remove('hidden');
+              } else {
+                card.classList.add('hidden');
+              }
+            });
+          });
+        });
+      } catch (err) {
+        console.error('Eroare la inițializarea filtrelor:', err);
+      }
+    }
+
+    /**
+     * Validează și afișează un mesaj cald de confirmare în pagină (fără alert/confirm).
+     */
+    function handleMarabouSubmit(event) {
+      event.preventDefault();
+      try {
+        const nameInput = document.getElementById('guest-name');
+        const contactInput = document.getElementById('guest-contact');
+        const feedbackEl = document.getElementById('form-feedback');
+
+        if (!nameInput || !contactInput || !feedbackEl) return;
+
+        const name = nameInput.value.trim();
+        const contact = contactInput.value.trim();
+        const guestCount = document.getElementById('guest-count')?.value || '';
+
+        feedbackEl.classList.remove('hidden');
+
+        if (!name || !contact) {
+          feedbackEl.className = 'rounded-2xl p-4 text-sm leading-relaxed border bg-boho text-rubine border-rubine/50';
+          feedbackEl.textContent = 'Te rugăm să completezi numele și un mod de contact (telefon sau email), ca să îți putem răspunde cu grijă.';
+          return;
+        }
+
+        let selectionText = '';
+        if (currentRequestType === 'vizita') {
+          selectionText = document.getElementById('sala-select')?.value || 'vizită unică';
+        } else {
+          const abonamentVal = document.getElementById('abonament-select')?.value || 'abonament';
+          if (abonamentVal.startsWith('Ai Casei')) {
+            const personsVal = document.getElementById('ai-casei-persons')?.value || guestCount;
+            selectionText = `${abonamentVal} • ${personsVal}`;
+          } else {
+            selectionText = `${abonamentVal} • ${guestCount}`;
+          }
+        }
+
+        feedbackEl.className = 'rounded-2xl p-4 text-sm leading-relaxed border bg-bohoLight text-roast border-camel';
+        feedbackEl.innerHTML =
+          `<strong>Mulțumim, ${escapeHtml(name)}.</strong> Am notat cererea ta pentru <em>${escapeHtml(selectionText)}</em>. ` +
+          `Revenim către tine la <strong>${escapeHtml(contact)}</strong> pentru confirmare, iar adresa exactă se transmite discret la confirmarea rezervării / cererii.`;
+
+        event.target.reset();
+        if (currentRequestType === 'abonament') {
+          setAiCaseiMode(aiCaseiMode);
+          handleAbonamentChange();
+        }
+      } catch (err) {
+        console.error('Eroare la trimiterea formularului:', err);
+      }
+    }
+    
